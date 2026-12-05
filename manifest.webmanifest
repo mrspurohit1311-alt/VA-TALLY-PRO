@@ -1,0 +1,18 @@
+{
+  "name": "VA TALLY PRO",
+  "short_name": "VA TALLY",
+  "description": "VA TALLY PRO cloud accounting for Vishva Alloys and Bharat Alloycast LLP",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4f6",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
