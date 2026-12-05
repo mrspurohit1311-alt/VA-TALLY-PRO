@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VA TALLY PRO</title>
+<style>
+body{margin:0;font-family:Arial;background:#101827;color:white}
+header{background:#087b70;padding:22px;font-size:25px;font-weight:bold}
+main{padding:16px}
+select,input,button{padding:13px;margin:6px 0;width:100%;box-sizing:border-box;border-radius:7px;border:1px solid #64748b;font-size:16px}
+button{background:#087b70;color:white;border:0;font-weight:bold}
+.card{background:#1e293b;padding:17px;margin:12px 0;border-radius:10px}
+h2{color:#5eead4}
+small{color:#cbd5e1}
+</style>
+</head>
+<body>
+<header>VA TALLY PRO</header>
+<main>
+<h2>Accounting Dashboard</h2>
+<select id="company" onchange="render()">
+<option>Vishva Alloys (OPC) Pvt. Ltd.</option>
+<option>Bharat Alloycast LLP</option>
+</select>
+<div class="card">
+<h3>Financial Summary</h3>
+<p>Total Receipt: ₹<span id="receipt">0</span></p>
+<p>Total Payment: ₹<span id="payment">0</span></p>
+<p>Balance: ₹<span id="balance">0</span></p>
+</div>
+<div class="card">
+<h2>New Entry</h2>
+<select id="type">
+<option value="receipt">Receipt</option>
+<option value="payment">Payment</option>
+</select>
+<input id="party" placeholder="Party Name">
+<input id="amount" type="number" placeholder="Amount ₹">
+<input id="note" placeholder="Description">
+<button onclick="addEntry()">SAVE ENTRY</button>
+</div>
+<div class="card">
+<h2>Party Statement / Transactions</h2>
+<div id="entries"></div>
+</div>
+</main>
+<script>
+let data=JSON.parse(localStorage.getItem("va_entries")||"[]");
+function addEntry(){
+let company=document.getElementById("company").value;
+let type=document.getElementById("type").value;
+let party=document.getElementById("party").value.trim();
+let amount=Number(document.getElementById("amount").value);
+let note=document.getElementById("note").value;
+if(!party||amount<=0){alert("Enter party name and valid amount");return}
+data.push({company,type,party,amount,note,date:new Date().toLocaleDateString()});
+localStorage.setItem("va_entries",JSON.stringify(data));
+document.getElementById("party").value="";
+document.getElementById("amount").value="";
+document.getElementById("note").value="";
+render();
+}
+function render(){
+let company=document.getElementById("company").value;
+let list=data.filter(x=>x.company===company);
+let r=list.filter(x=>x.type==="receipt").reduce((s,x)=>s+x.amount,0);
+let p=list.filter(x=>x.type==="payment").reduce((s,x)=>s+x.amount,0);
+document.getElementById("receipt").textContent=r.toLocaleString("en-IN");
+document.getElementById("payment").textContent=p.toLocaleString("en-IN");
+document.getElementById("balance").textContent=(r-p).toLocaleString("en-IN");
+document.getElementById("entries").innerHTML=list.slice().reverse().map(x=>
+`<p>${x.date} | ${x.party}<br>${x.type.toUpperCase()} ₹${x.amount.toLocaleString("en-IN")}<br><small>${x.note||""}</small></p><hr>`
+).join("")||"No transactions yet";
+}
+render();
+</script>
+</body>
+</html>
