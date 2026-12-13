@@ -1,4 +1,4 @@
 window.VA_CONFIG = {
-  url: "https://ttsytketzwyokpgbnzhj.supabase.co",
-  anonKey: "sb_publishable_tgD3Zop3d5vsrLcQ67bFcA_RGW9dFQ7"
+  url: "https://yooqjalfcjqtbkwrqhss.supabase.co",
+  anonKey: "sb_publishable_Hv9Iood26Ysa6mVLBf94Uw_s2uSZfps"
 };
